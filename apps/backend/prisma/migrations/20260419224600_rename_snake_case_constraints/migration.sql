@@ -1,0 +1,25 @@
+ALTER TABLE "elements_events" RENAME CONSTRAINT "elements_events_layoutId_fkey" TO "elements_events_layout_id_fkey";
+ALTER TABLE "events" RENAME CONSTRAINT "events_organizerId_fkey" TO "events_organizer_id_fkey";
+ALTER TABLE "layouts_events" RENAME CONSTRAINT "layouts_events_eventId_fkey" TO "layouts_events_event_id_fkey";
+ALTER TABLE "orders" RENAME CONSTRAINT "orders_buyerId_fkey" TO "orders_buyer_id_fkey";
+ALTER TABLE "orders" RENAME CONSTRAINT "orders_eventId_fkey" TO "orders_event_id_fkey";
+ALTER TABLE "orders" RENAME CONSTRAINT "orders_tableId_fkey" TO "orders_table_id_fkey";
+ALTER TABLE "orders" RENAME CONSTRAINT "orders_ticketTypeId_fkey" TO "orders_ticket_type_id_fkey";
+ALTER TABLE "tables_events" RENAME CONSTRAINT "tables_events_eventId_fkey" TO "tables_events_event_id_fkey";
+ALTER TABLE "tables_events" RENAME CONSTRAINT "tables_events_zoneId_fkey" TO "tables_events_zone_id_fkey";
+ALTER TABLE "ticket_types" RENAME CONSTRAINT "ticket_types_eventId_fkey" TO "ticket_types_event_id_fkey";
+ALTER TABLE "tickets" RENAME CONSTRAINT "tickets_eventId_fkey" TO "tickets_event_id_fkey";
+ALTER TABLE "tickets" RENAME CONSTRAINT "tickets_orderId_fkey" TO "tickets_order_id_fkey";
+ALTER TABLE "tickets" RENAME CONSTRAINT "tickets_tableId_fkey" TO "tickets_table_id_fkey";
+ALTER TABLE "tickets" RENAME CONSTRAINT "tickets_ticketTypeId_fkey" TO "tickets_ticket_type_id_fkey";
+ALTER TABLE "zones" RENAME CONSTRAINT "zones_eventId_fkey" TO "zones_event_id_fkey";
+
+ALTER INDEX "elements_events_layoutId_elementId_key" RENAME TO "elements_events_layout_id_element_id_key";
+ALTER INDEX "elements_events_layoutId_type_idx" RENAME TO "elements_events_layout_id_type_idx";
+ALTER INDEX "layouts_events_eventId_nameLayout_key" RENAME TO "layouts_events_event_id_name_layout_key";
+ALTER INDEX "orders_eventId_status_idx" RENAME TO "orders_event_id_status_idx";
+ALTER INDEX "tables_events_eventId_tableNumber_key" RENAME TO "tables_events_event_id_table_number_key";
+ALTER INDEX "ticket_types_eventId_name_key" RENAME TO "ticket_types_event_id_name_key";
+ALTER INDEX "tickets_eventId_status_idx" RENAME TO "tickets_event_id_status_idx";
+ALTER INDEX "users_email_key" RENAME TO "users_email_address_key";
+ALTER INDEX "zones_eventId_name_key" RENAME TO "zones_event_id_name_key";
