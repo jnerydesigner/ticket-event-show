@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#885500",
+                    "surface-container-high": "#eae6f4",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-primary-fixed": "#0f0069",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dcd8e5",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#684000",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#006c49",
+                    "surface-tint": "#4d44e3",
+                    "surface-bright": "#fcf8ff",
+                    "background": "#fcf8ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "outline": "#777587",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "inverse-on-surface": "#f3effc",
+                    "inverse-surface": "#302f39",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#464555",
+                    "surface-container-highest": "#e4e1ee",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "outline-variant": "#c7c4d8",
+                    "inverse-primary": "#c3c0ff",
+                    "on-primary-container": "#dad7ff",
+                    "primary": "#3525cd",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary-fixed-dim": "#4edea3",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#f0ecf9",
+                    "surface": "#fcf8ff",
+                    "surface-container-low": "#f5f2ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1b1b24",
+                    "on-secondary-fixed": "#002113",
+                    "surface-variant": "#e4e1ee",
+                    "on-tertiary-container": "#ffd4a4",
+                    "on-background": "#1b1b24"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { backdrop-filter: blur(20px); }
+        .kinetic-gradient { background: linear-gradient(135deg, #3525cd 0%, #4f46e5 100%); }
+        .ticket-perforation { background-image: radial-gradient(circle at 0 50%, transparent 12px, #fcf8ff 13px); }
+        .ticket-perforation-right { background-image: radial-gradient(circle at 100% 50%, transparent 12px, #fcf8ff 13px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar (Suppressed for focused checkout flow, using minimal version) -->
+<header class="fixed top-0 left-0 right-0 z-50 glass-header bg-white/70 dark:bg-[#1b1b24]/70 px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="text-xl font-black tracking-tighter text-primary">TixFlow</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Secure Checkout</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto space-y-10">
+<!-- Screen 1: Checkout Summary -->
+<section class="space-y-8" id="checkout-section">
+<div class="space-y-2">
+<p class="text-xs font-bold uppercase tracking-widest text-primary">Order Summary</p>
+<h2 class="text-4xl font-extrabold tracking-tight">Review Selection</h2>
+</div>
+<!-- Event Card (Minimal) -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container shadow-sm p-1">
+<div class="flex gap-4">
+<img class="w-24 h-24 object-cover rounded-lg" data-alt="Vibrant night concert scene with purple stage lights, massive crowd, and atmospheric smoke in a premium venue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQUc6HFwueBhRk_wW8oaUnGP6XVxVKy6dOi3FdJ47Ags8_GPzAjYZmML4lqWI3oSHwEYXv89pYcLCebbXS98OxeZu12GEq_J-FImiODPbW0B1_Exj6VfqdaAfWHr8cDiQEnuBpcKIvKi0bPKxWKcBaTYA4qzaEFugq9zhiv3_tL731Kl8KSj4lIfiStUZmGkqP5gJwiGc__3BOjXvCi9LKhZDXepSaBFSX8zu02KF78CY_KCiffeK1gGRZk-QSyZtny-DVy9pCSQJ0"/>
+<div class="py-2 pr-4 flex flex-col justify-center">
+<h3 class="font-bold text-on-surface leading-tight">Neon Pulse Summer Festival</h3>
+<p class="text-sm text-on-surface-variant">July 24, 2024 • 8:00 PM</p>
+<p class="text-xs font-medium text-primary mt-1">Starlight Arena, Los Angeles</p>
+</div>
+</div>
+</div>
+<!-- Ticket Details List -->
+<div class="space-y-4">
+<div class="bg-surface-container-low rounded-xl p-5 flex justify-between items-center">
+<div>
+<p class="text-sm font-bold">Front Row - VIP Table 04</p>
+<p class="text-xs text-on-surface-variant">2 Attendees Included</p>
+</div>
+<p class="text-lg font-black tracking-tighter">$450.00</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 flex justify-between items-center">
+<div>
+<p class="text-sm font-bold">Service Fee</p>
+<p class="text-xs text-on-surface-variant">Transaction &amp; Digital Delivery</p>
+</div>
+<p class="text-sm font-bold text-on-surface-variant">$12.50</p>
+</div>
+<div class="pt-4 flex justify-between items-end">
+<p class="text-sm font-medium text-on-surface-variant">Total Amount</p>
+<p class="text-5xl font-black tracking-tighter text-primary">$462.50</p>
+</div>
+</div>
+<!-- Payment Methods -->
+<div class="space-y-4">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Select Payment Method</p>
+<div class="grid grid-cols-1 gap-3">
+<button class="flex items-center justify-between p-5 rounded-xl bg-primary text-white ring-4 ring-primary/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined">credit_card</span>
+<div class="text-left">
+<p class="text-sm font-bold">Credit Card</p>
+<p class="text-xs opacity-80">Visa ending in •••• 8812</p>
+</div>
+</div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">ios</span>
+<div class="text-left">
+<p class="text-sm font-bold">Apple Pay</p>
+<p class="text-xs text-on-surface-variant">Quick checkout with FaceID</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span>
+</button>
+</div>
+</div>
+<button class="w-full kinetic-gradient text-white py-5 rounded-xl font-bold text-lg shadow-xl shadow-primary/20 flex items-center justify-center gap-3 active:scale-95 transition-transform">
+                Complete Purchase
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</section>
+<!-- Divider with Tonal Shift (Separating flows in one view for this demonstration) -->
+<div class="h-px w-full bg-outline-variant/20 relative">
+<span class="absolute left-1/2 -top-3 -translate-x-1/2 bg-surface px-4 text-[10px] font-bold uppercase tracking-widest text-outline">Digital Ticket Preview</span>
+</div>
+<!-- Screen 2: Ticket Confirmation -->
+<section class="space-y-8" id="confirmation-section">
+<div class="text-center space-y-4">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-secondary-container text-on-secondary-container mb-2">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="text-3xl font-black tracking-tight">Order Confirmed!</h2>
+<p class="text-on-surface-variant max-w-xs mx-auto text-sm">Your tickets are ready. We've also sent a copy to your registered email address.</p>
+</div>
+<!-- Digital Ticket Design -->
+<div class="relative">
+<!-- Top Ticket -->
+<div class="bg-surface-container-highest rounded-t-xl p-8 relative">
+<div class="flex justify-between items-start mb-8">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-primary mb-1">Event</p>
+<h3 class="text-2xl font-extrabold tracking-tight leading-none uppercase">Neon Pulse</h3>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Tier</p>
+<span class="bg-primary text-white text-[10px] px-2 py-1 rounded font-black tracking-widest">VIP TABLE</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-6">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Date</p>
+<p class="font-bold text-on-surface">July 24, 2024</p>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Time</p>
+<p class="font-bold text-on-surface text-right">20:00 PM</p>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Venue</p>
+<p class="font-bold text-on-surface">Starlight Arena</p>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Seat</p>
+<p class="font-bold text-on-surface text-right">Table 04-A</p>
+</div>
+</div>
+</div>
+<!-- Perforation Line -->
+<div class="flex items-center overflow-hidden">
+<div class="w-6 h-6 -ml-3 rounded-full bg-surface"></div>
+<div class="flex-grow border-t-4 border-dotted border-surface mx-1"></div>
+<div class="w-6 h-6 -mr-3 rounded-full bg-surface"></div>
+</div>
+<!-- Bottom Ticket (QR Section) -->
+<div class="bg-surface-container-highest rounded-b-xl p-8 pt-4 flex flex-col items-center">
+<div class="p-4 bg-white rounded-2xl shadow-inner mb-6">
+<img class="w-48 h-48 mix-blend-multiply opacity-90" data-alt="Minimal high-contrast black and white QR code displayed on a clean digital screen interface with rounded corners" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKAJiu2sDnwsmJwYdEd3zHDRBFu0k5SlMYdVrk3qiE_KdppYFe9e7fhWXL6VcMLETD7Fk-dmIkVLRgEWqFhJLm1T7a7MIz1TXeOHGSpqvXXSfRC4ZYV2PtzSjwsnVWMJYscdARjYgAGL9_S-ieInTg0pm-Ly41f5snN1fOZb7wAi8jaXZEllikNy-98k73fBHCvD-ErLZ63SVNsW0HlLvkQrgf9K2dG09vMx_abbhJaQ4fmIauiKpCdbB9YOu7p5c9CAAWCfYE3uTT"/>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface-variant mb-4">TXF-8821-0094-XP</p>
+<div class="w-full flex gap-3">
+<button class="flex-1 bg-surface-container text-primary font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Download
+                        </button>
+<button class="flex-1 bg-surface-container text-primary font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">share</span>
+                            Share
+                        </button>
+</div>
+</div>
+</div>
+<!-- Post-purchase Actions -->
+<div class="grid grid-cols-1 gap-4 pb-12">
+<button class="w-full bg-surface-container-high text-on-surface font-bold py-4 rounded-xl flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">calendar_today</span>
+                    Add to Calendar
+                </button>
+<button class="w-full bg-surface-container-high text-on-surface font-bold py-4 rounded-xl flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">directions</span>
+                    Get Directions
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (The Platform Anchor) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 bg-white/80 dark:bg-[#1b1b24]/80 backdrop-blur-xl shadow-[0_-10px_30px_rgba(0,0,0,0.05)] rounded-t-[1.5rem]">
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-white rounded-2xl p-3 mb-1 transform -translate-y-2 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>

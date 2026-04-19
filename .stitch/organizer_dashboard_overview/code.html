@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TixFlow | Organizer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 32px 64px -4px rgba(27, 27, 36, 0.06);
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #3525cd 0%, #4f46e5 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#885500",
+                      "surface-container-high": "#eae6f4",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-primary-fixed": "#0f0069",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#dcd8e5",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#684000",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#006c49",
+                      "surface-tint": "#4d44e3",
+                      "surface-bright": "#fcf8ff",
+                      "background": "#fcf8ff",
+                      "tertiary-fixed": "#ffddb8",
+                      "outline": "#777587",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "inverse-on-surface": "#f3effc",
+                      "inverse-surface": "#302f39",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#464555",
+                      "surface-container-highest": "#e4e1ee",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#e2dfff",
+                      "outline-variant": "#c7c4d8",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary-container": "#dad7ff",
+                      "primary": "#3525cd",
+                      "on-secondary-container": "#00714d",
+                      "secondary-container": "#6cf8bb",
+                      "secondary-fixed-dim": "#4edea3",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#f0ecf9",
+                      "surface": "#fcf8ff",
+                      "surface-container-low": "#f5f2ff",
+                      "primary-container": "#4f46e5",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#1b1b24",
+                      "on-secondary-fixed": "#002113",
+                      "surface-variant": "#e4e1ee",
+                      "on-tertiary-container": "#ffd4a4",
+                      "on-background": "#1b1b24"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Inter", "sans-serif"],
+                      "body": ["Inter", "sans-serif"],
+                      "label": ["Inter", "sans-serif"]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 bottom-0 h-screen w-64 border-r-0 bg-[#f0ecf9] dark:bg-[#12121a] z-40">
+<div class="px-8 py-10">
+<span class="text-xl font-bold text-indigo-900 dark:text-indigo-100 tracking-tighter">TixFlow</span>
+</div>
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 p-2">
+<img alt="Organizer Profile" class="w-10 h-10 rounded-xl bg-surface-container-highest object-cover" data-alt="close-up portrait of a professional event organizer in a modern office setting, soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbSVnYUiaGQCKxi4My-RcoWyb3KV4x4BC4OJ6pcXKI0HOk7sbWsbi_SQ6owEyvK6BllzKHNHy40dUV52X9Zr4nBr1jscY_TGuLjAWO3xMYdPTlyn3Sqsk99m7mnO9bGG89iwyNOprbCl9BqLuZiE4jPx3om0q-u2q_lcN-qsIlPf83acRI0ePXNtItv6jo_SKxQqs29iY2gaZt6jrv1TAWxAbOQqa411SP7sQHzC1VZkwP8oVbJAtwneW-gcFK0Jv1zXL8tKLeOIir"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Event Control</p>
+<p class="text-xs text-on-surface-variant">Managing Summer Festival</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 font-inter font-medium text-sm">
+<!-- Active Tab: Overview (Closest match to 'Overview') -->
+<a class="bg-white dark:bg-[#1b1b24] text-indigo-700 dark:text-indigo-300 rounded-l-xl ml-4 pl-4 py-3 font-bold flex items-center gap-3 transition-all translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 px-8 py-3 flex items-center gap-3 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Event Editor</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 px-8 py-3 flex items-center gap-3 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span>Sales Analytics</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 px-8 py-3 flex items-center gap-3 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Attendee List</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 px-8 py-3 flex items-center gap-3 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="kinetic-gradient w-full py-4 rounded-xl text-white font-bold text-sm shadow-lg shadow-primary/20 scale-98 active:scale-95 transition-transform">
+                Create New Event
+            </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 min-h-screen pb-24 lg:pb-12">
+<!-- Top App Bar (Mobile & Desktop Header) -->
+<header class="bg-white/70 dark:bg-[#1b1b24]/70 backdrop-blur-2xl docked full-width top-0 z-30 sticky shadow-[0_32px_64px_-4px_rgba(27,27,36,0.06)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto">
+<h1 class="text-2xl font-black tracking-tighter text-indigo-700 dark:text-indigo-300 lg:hidden">TixFlow</h1>
+<h2 class="hidden lg:block text-xl font-bold tracking-tight text-on-surface">Dashboard Overview</h2>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container px-4 py-2 rounded-full items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" placeholder="Search events..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<section class="max-w-screen-2xl mx-auto px-6 pt-8">
+<!-- Metrics Section: Tonal Shift Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-low p-8 rounded-[1.5rem] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="payments">payments</span>
+</div>
+<p class="text-on-surface-variant font-bold text-xs uppercase tracking-widest mb-2">Total Sales</p>
+<h3 class="text-4xl font-black text-primary tracking-tighter">$142,850.00</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-secondary text-xs font-bold bg-secondary-container px-2 py-1 rounded-full">+12.5%</span>
+<span class="text-on-surface-variant text-xs">from last month</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-[1.5rem] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="calendar_today">calendar_today</span>
+</div>
+<p class="text-on-surface-variant font-bold text-xs uppercase tracking-widest mb-2">Events Active</p>
+<h3 class="text-4xl font-black text-on-surface tracking-tighter">12</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-on-surface-variant text-xs">4 events selling fast</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-[1.5rem] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<p class="text-on-surface-variant font-bold text-xs uppercase tracking-widest mb-2">Tickets Sold</p>
+<h3 class="text-4xl font-black text-on-surface tracking-tighter">8,432</h3>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[78%]"></div>
+</div>
+<span class="text-on-surface-variant text-xs font-bold whitespace-nowrap">78% Capacity</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Events Table Section -->
+<div class="lg:col-span-8 bg-surface-container rounded-[1.5rem] p-8">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-2xl font-bold tracking-tight">Current Events</h4>
+<button class="text-primary font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Event Item 1 -->
+<div class="bg-white dark:bg-[#1b1b24] p-4 rounded-2xl flex items-center gap-6 group hover:bg-surface-container-high transition-colors">
+<img alt="Concert Image" class="w-20 h-20 rounded-xl object-cover shadow-sm" data-alt="vibrant neon lights of a live music concert with a cheering crowd in silhouette and stage smoke" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA7ovoh77ZmQtB5rGYgaFvScTTUjWMxiVKC3-yOdeisth1rhOLZy_4vDylmevxF_Veo-fTZCG4s4VLsNBSsK9ygBGFsklexmcfWlKy7-tKcXc3kILYvZl0T4eoPXAfC8RC3J28j1epHrIFx2W1dPLkuA5AuyuqZfxiFzepxJKxtU6MWh49DIc5xA_myfnN9ArfvitB6zR5pYGu79rAfFnVyKnKMSKwNhkSTreyaqRPjQGI5hlOrvgueXPz61c4R-SFntfW_O-qFhH6"/>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full">Live</span>
+<h5 class="font-bold text-on-surface group-hover:text-primary transition-colors">Summer Soundwave 2024</h5>
+</div>
+<p class="text-sm text-on-surface-variant">Aug 24 • Grand Marina Stadium</p>
+</div>
+<div class="text-right hidden sm:block">
+<p class="font-black text-lg">2,450</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Sold</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Event Item 2 -->
+<div class="bg-white dark:bg-[#1b1b24] p-4 rounded-2xl flex items-center gap-6 group hover:bg-surface-container-high transition-colors">
+<img alt="Art Show" class="w-20 h-20 rounded-xl object-cover shadow-sm" data-alt="minimalist art gallery interior with soft natural lighting and abstract paintings on white walls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJkyTLIJ-yc3IOiCluoYdYM3KO1JzgLC_n50qg_Cu4o9sSfBoqLRuqH21BdOv9QRw4vhDJh3Uqbu7zPOikgAo60k6QvvfrRMcXO2Ebc2R0qWasCwhwSJlo-idci7ghbPRolOw9UEQYNjdsCNKdkP8JvU5AXKidjH6qOYX48RzKasVj5eziRS_unrHLmnRoA8NLWp0NOYuQjXYrW_osLI5XC7LNXYAqoelth12nppZl5aFP0Ucwpncyp3JgZO746f67DFocI3uJaW8f"/>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full">Coming Soon</span>
+<h5 class="font-bold text-on-surface group-hover:text-primary transition-colors">Metropolis Art Expo</h5>
+</div>
+<p class="text-sm text-on-surface-variant">Sept 12 • The Glass Gallery</p>
+</div>
+<div class="text-right hidden sm:block">
+<p class="font-black text-lg">0</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Sold</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Event Item 3 -->
+<div class="bg-white dark:bg-[#1b1b24] p-4 rounded-2xl flex items-center gap-6 group hover:bg-surface-container-high transition-colors">
+<img alt="Food Fest" class="w-20 h-20 rounded-xl object-cover shadow-sm" data-alt="close-up of vibrant street food stalls at night with warm hanging lanterns and steam rising from dishes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9VB2HFNs2zbDchDKnkNi7YccHWv8HbAn3Y3tgYibBmnMwZt5sMuk2QnFQLBwdp3HpeDlwucfnVVzcVoW1va8A5xySWKIRHn0108y7qmZAXMpYxM1BujvGgiPaWYBtrU5TVo8-QBFzv6Y8sBOPDsExjKLCxn7CbNNX6mHUPREWBFLYE3zQRMy7ctYgwIDeAkx-u1NaHGDSbcw_ApQX_ko43bNWoLFdih3QfRHu9eBNYeplIHrZIU6ZLwW8Akm-eh1z5kdtRyGOxu9b"/>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full">Live</span>
+<h5 class="font-bold text-on-surface group-hover:text-primary transition-colors">Noodle Night Market</h5>
+</div>
+<p class="text-sm text-on-surface-variant">Oct 05 • Central Plaza</p>
+</div>
+<div class="text-right hidden sm:block">
+<p class="font-black text-lg">5,982</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Sold</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity / Asymmetric Secondary Content -->
+<div class="lg:col-span-4 space-y-8">
+<div class="bg-surface-container-highest p-8 rounded-[1.5rem] editorial-shadow">
+<h4 class="text-xl font-bold tracking-tight mb-6">Sales Velocity</h4>
+<div class="space-y-6">
+<div class="flex items-end gap-2 h-32">
+<div class="bg-primary/20 w-full h-[40%] rounded-t-lg"></div>
+<div class="bg-primary/40 w-full h-[60%] rounded-t-lg"></div>
+<div class="bg-primary/60 w-full h-[30%] rounded-t-lg"></div>
+<div class="bg-primary/80 w-full h-[80%] rounded-t-lg"></div>
+<div class="bg-primary w-full h-[95%] rounded-t-lg"></div>
+</div>
+<div class="flex justify-between text-[10px] font-black text-on-surface-variant uppercase tracking-widest">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-8 rounded-[1.5rem] text-white overflow-hidden relative group cursor-pointer">
+<div class="relative z-10">
+<h4 class="text-xl font-black mb-2 tracking-tight">Need help planning?</h4>
+<p class="text-sm text-on-primary-container/80 mb-6">Access our advanced organizer toolkit and marketing resources.</p>
+<span class="inline-flex items-center gap-2 font-bold text-sm bg-white text-primary px-4 py-2 rounded-full">
+                                Explore Toolkit
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+<div class="absolute -bottom-10 -right-10 opacity-20 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[10rem]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-4 mt-20 bg-indigo-50/30 dark:bg-white/5">
+<span class="font-black text-indigo-900/20 text-xl">TixFlow</span>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-xs text-slate-400 hover:text-slate-600 font-inter transition-all" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-400 hover:text-slate-600 font-inter transition-all" href="#">Terms of Service</a>
+<a class="text-xs text-slate-400 hover:text-slate-600 font-inter transition-all" href="#">Help Center</a>
+<a class="text-xs text-slate-400 hover:text-slate-600 font-inter transition-all" href="#">Organizer API</a>
+</div>
+<p class="font-inter text-xs text-slate-500">© 2024 TixFlow Kinetic Ticketing. All rights reserved.</p>
+</footer>
+</main>
+<!-- Mobile Bottom NavBar -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 bg-white/80 dark:bg-[#1b1b24]/80 backdrop-blur-xl shadow-[0_-10px_30px_rgba(0,0,0,0.05)] rounded-t-[1.5rem]">
+<a class="flex flex-col items-center justify-center bg-indigo-600 text-white rounded-2xl p-3 mb-1 transform -translate-y-2 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:bg-indigo-50 dark:active:bg-indigo-900/30 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:bg-indigo-50 dark:active:bg-indigo-900/30 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:bg-indigo-50 dark:active:bg-indigo-900/30 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

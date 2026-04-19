@@ -1,0 +1,97 @@
+// Prisma Schema for TixFlow MVP
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(BUYER)
+  events    Event[]  @relation("OrganizerEvents")
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  ORGANIZER
+  BUYER
+}
+
+model Event {
+  id             String          @id @default(uuid())
+  name           String
+  date           DateTime
+  description    String?
+  location       String?
+  totalCapacity  Int
+  availableGen   Int
+  organizerId    String
+  organizer      User            @relation("OrganizerEvents", fields: [organizerId], references: [id])
+  ticketTypes    TicketType[]
+  layoutElements LayoutElement[]
+  orders         Order[]
+  createdAt      DateTime        @default(now())
+}
+
+model TicketType {
+  id          String   @id @default(uuid())
+  name        String   // e.g., "General", "VIP", "Table"
+  price       Decimal
+  description String?
+  isGroup     Boolean  @default(false)
+  seatsPer    Int      @default(1) // 1 for individual, N for tables
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id])
+  tickets     Ticket[]
+}
+
+model LayoutElement {
+  id        String      @id @default(uuid())
+  type      ElementType @default(GENERAL)
+  posX      Int
+  posY      Int
+  width     Int         @default(1)
+  height    Int         @default(1)
+  label     String?
+  eventId   String
+  event     Event       @relation(fields: [eventId], references: [id])
+}
+
+enum ElementType {
+  GENERAL
+  VIP_ZONE
+  TABLE
+  STAGE
+  OBSTACLE
+}
+
+model Order {
+  id          String   @id @default(uuid())
+  totalAmount Decimal
+  status      String   @default("COMPLETED") // Simplification for MVP
+  buyerId     String
+  buyer       User     @relation(fields: [buyerId], references: [id])
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id])
+  tickets     Ticket[]
+  createdAt   DateTime @default(now())
+}
+
+model Ticket {
+  id           String     @id @default(uuid())
+  qrCode       String     @unique // Unique identifier for QR
+  status       String     @default("ACTIVE")
+  orderId      String
+  order        Order      @relation(fields: [orderId], references: [id])
+  ticketTypeId String
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id])
+  seatLabel    String?    // e.g., "Table 5 - Seat A"
+  createdAt    DateTime   @default(now())
+}
