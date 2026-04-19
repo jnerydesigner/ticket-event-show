@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 33% 98%;
+    --foreground: 215 25% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 16%;
+    --primary: 247 75% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 157 79% 30%;
+    --secondary-foreground: 0 0% 100%;
+    --tertiary: 36 100% 31%;
+    --tertiary-foreground: 0 0% 100%;
+    --muted: 250 33% 94%;
+    --muted-foreground: 243 12% 42%;
+    --destructive: 4 74% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 33% 86%;
+    --input: 250 33% 86%;
+    --ring: 247 75% 48%;
+    --radius: 0.5rem;
+    --surface: 250 33% 98%;
+    --surface-bright: 250 40% 100%;
+    --surface-dim: 250 33% 86%;
+    --surface-container: 250 20% 96%;
+    --surface-container-low: 250 27% 98%;
+    --surface-container-high: 250 17% 91%;
+    --surface-container-highest: 250 20% 89%;
+    --primary-container: 247 75% 48%;
+    --on-primary: 0 0% 100%;
+    --on-primary-container: 247 75% 88%;
+    --secondary-container: 157 79% 60%;
+    --on-secondary-container: 157 79% 21%;
+    --tertiary-container: 36 100% 53%;
+    --on-tertiary-container: 36 100% 83%;
+    --on-surface: 215 25% 16%;
+    --on-surface-variant: 242 13% 47%;
+    --outline: 250 20% 56%;
+    --outline-variant: 250 20% 84%;
+    --error: 4 74% 40%;
+    --on-error: 0 0% 100%;
+    --error-container: 4 74% 90%;
+    --on-error-container: 4 74% 35%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .material-symbols-outlined {
+    direction: ltr;
+    display: inline-block;
+    font-family: 'Material Symbols Outlined';
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: normal;
+    line-height: 1;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+  }
+
+  .kinetic-gradient {
+    background: linear-gradient(135deg, #3525cd 0%, #4f46e5 100%);
+  }
+
+  .glass-header {
+    background: rgba(252, 248, 255, 0.7);
+    backdrop-filter: blur(20px);
+  }
+
+  .grid-canvas {
+    background-image: radial-gradient(#c7c4d8 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
