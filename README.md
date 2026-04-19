@@ -372,7 +372,7 @@ Comandos usados para validar a POC:
 ```bash
 npm run typecheck
 npm run build
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/ticket_event_show?schema=public" npx prisma validate --schema apps/backend/prisma/schema.prisma
+npm exec --workspace @ticket-event-show/backend -- prisma validate
 ```
 
 Para conferir API viva:

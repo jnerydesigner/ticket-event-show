@@ -16,11 +16,10 @@
     "prisma:migrate": "npm run prisma:migrate --workspace @ticket-event-show/backend"
   },
   "devDependencies": {
-    "prisma": "^7.7.0",
+    "prisma": "^5.22.0",
     "typescript": "^5.4.5"
   },
   "dependencies": {
-    "@prisma/client": "^7.7.0",
     "react-icons": "^5.6.0"
   }
 }
